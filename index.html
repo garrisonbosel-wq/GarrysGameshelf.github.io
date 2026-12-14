@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garry’s Game Shelf</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a1040;--ink:#fff6d5;--pink:#ff4fa3;--cyan:#3ee6e0;--yellow:#ffd23f}
+body{margin:0;padding:24px;min-height:100vh;box-sizing:border-box;background:var(--bg) repeating-linear-gradient(0deg,transparent 0 3px,#0004 3px 4px);color:var(--ink);font:14px/1.8 "Press Start 2P",monospace;text-align:center}
+[hidden]{display:none!important}
+h1{color:var(--yellow);text-shadow:4px 4px 0 var(--pink);font-size:clamp(1.2rem,5vw,2.4rem);line-height:1.5}
+button,input{font:inherit;border:4px solid var(--ink);padding:12px;background:#000;color:var(--cyan)}
+button{cursor:pointer;box-shadow:6px 6px 0 var(--pink)}
+button:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--pink)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--yellow);outline-offset:4px}
+input{width:11ch;text-align:center;margin:0 12px 12px 0}
+#shelf{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:20px;border-bottom:14px solid var(--cyan);padding:0 12px}
+#shelf button{width:140px;height:170px;margin-bottom:6px;color:var(--yellow);font-size:12px}
+#player{margin-top:24px}
+iframe{width:100%;height:75vh;border:4px solid var(--cyan);box-sizing:border-box;background:#000;margin-top:16px}
+</style></head><body>
+<h1>Garry’s Game Shelf</h1>
+<form id="lock">
+<p><label for="code">Enter passcode</label></p>
+<input id="code" type="password" inputmode="numeric" maxlength="6" autocomplete="off" autofocus>
+<button>Start</button>
+<p id="msg" role="alert"></p>
+</form>
+<main id="arcade" hidden>
+<div id="shelf"></div>
+<div id="player" hidden>
+<button id="full">Full screen</button> <button id="close">Close game</button>
+<iframe id="frame" title="Game" allow="fullscreen; autoplay"></iframe>
+</div>
+</main>
+<script>
+// Add new games here
+const games=[{name:"Ragdoll Archers",file:"games/ragdoll-archers.html"},{name:"Scooby-Doo Creepy Run",file:"games/scooby-doo.html"}];
+const $=id=>document.getElementById(id);
+for(const g of games){
+  const b=document.createElement("button");
+  b.textContent=g.name;
+  b.onclick=()=>{$("player").hidden=false;$("frame").src=g.file;$("frame").focus()};
+  $("shelf").appendChild(b);
+}
+$("full").onclick=()=>$("frame").requestFullscreen();
+$("close").onclick=()=>{$("frame").src="about:blank";$("player").hidden=true};
+$("lock").onsubmit=e=>{
+  e.preventDefault();
+  if($("code").value==="063574"){$("lock").hidden=true;$("arcade").hidden=false}
+  else{$("msg").textContent="Wrong code. Try again.";$("code").value=""}
+};
+</script>
+</body></html>
